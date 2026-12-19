@@ -1,0 +1,21 @@
+# Dependencias
+node_modules/
+
+# Variables de entorno (NUNCA subir llaves)
+.env
+.env.*
+!.env.example
+
+# Expo / builds
+.expo/
+dist/
+web-build/
+*.apk
+*.aab
+*.ipa
+
+# Sistema / editores
+.DS_Store
+.vscode/
+.idea/
+npm-debug.log*
