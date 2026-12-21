@@ -68,6 +68,7 @@ export default function DetailPage({ route, navigation }) {
   // corazon en la barra de arriba a la derecha
   useLayoutEffect(() => {
     navigation.setOptions({
+      headerBackButtonDisplayMode: 'minimal',
       headerRight: () =>
         movie ? (
           <IconButton
