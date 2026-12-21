@@ -6,15 +6,16 @@ const moviesRoutes = require('./routes/movies');
 
 const app = express();
 
+app.set('trust proxy', 1);
 app.use(helmet());
 app.use(cors());
-app.use(express.json());
+app.use(express.json({ limit: '10kb' }));
 
 // Render usa esta ruta para saber si el servicio está vivo.
 app.get('/health', (req, res) => res.json({ ok: true }));
 
 // Rutas de Leo (pendientes):
-// app.use('/auth', require('./routes/auth'));
+app.use('/auth', require('./routes/auth'));
 app.use('/favorites', require('./routes/favorites'));
 app.use('/movies', moviesRoutes);
 
