@@ -6,3 +6,4 @@ export { default as ErrorState } from './ErrorState';
 export { default as MovieMeta } from './MovieMeta';
 export { default as Toast } from './Toast';
 export { default as RankedCard } from './RankedCard';
+export { default as MenuItem } from './MenuItem';
