@@ -1,27 +1,42 @@
-// Responsable: David (mejorar diseño). Ya funciona con AuthContext.
-import { View } from 'react-native';
-import { AppText } from '../components/atoms';
+import { useLayoutEffect } from 'react';
 import { AuthForm } from '../components/organisms';
-import { ScreenTemplate } from '../components/templates';
+import { AuthTemplate } from '../components/templates';
 import { useAuth } from '../context/AuthContext';
 import { getErrorMessage } from '../services/api';
-import { spacing } from '../theme';
 
-export default function RegisterPage() {
+// mensajes claros según lo que respondio el servidor
+const registerErrorMessage = (e) => {
+  if (e?.response?.status === 409) return 'Ya existe una cuenta con ese correo. Inicia sesión o usa otro correo.';
+  if (e?.request && !e?.response) return 'No se pudo conectar con el servidor. Revisa tu internet e inténtalo de nuevo.';
+  return getErrorMessage(e);
+};
+
+export default function RegisterPage({ navigation }) {
   const { register } = useAuth();
+
+  // Se oculta la barra de arriba. la plantilla ya trae su propia flecha para volver
+  useLayoutEffect(() => {
+    navigation.setOptions({ headerShown: false });
+  }, [navigation]);
+
   const handleRegister = async ({ name, email, password }) => {
     try {
       await register(name, email, password);
     } catch (e) {
-      throw new Error(getErrorMessage(e));
+      throw new Error(registerErrorMessage(e));
     }
   };
+
   return (
-    <ScreenTemplate edges={[]}>
-      <View style={{ padding: spacing.lg, gap: spacing.lg }}>
-        <AppText variant="title">Crear cuenta</AppText>
-        <AuthForm mode="register" onSubmit={handleRegister} />
-      </View>
-    </ScreenTemplate>
+    <AuthTemplate
+      title="Crea tu cuenta"
+      subtitle="Regístrate para guardar tus películas favoritas"
+      onBack={() => navigation.goBack()}
+      footerText="¿Ya tienes cuenta?"
+      footerLink="Inicia sesión"
+      onFooterPress={() => navigation.goBack()}
+    >
+      <AuthForm mode="register" onSubmit={handleRegister} />
+    </AuthTemplate>
   );
 }
