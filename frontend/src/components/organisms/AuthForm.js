@@ -5,7 +5,7 @@ import { FormField } from '../molecules';
 import { colors, radius, spacing } from '../../theme';
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-const MIN_PASSWORD = 6;
+const MIN_PASSWORD = 8;
 
 // revisa cada campo y devuelve un mensaje claro por cada error
 function validate({ name, email, password, confirm }, isRegister) {
