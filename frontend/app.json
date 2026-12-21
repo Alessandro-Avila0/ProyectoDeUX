@@ -24,6 +24,12 @@
     },
     "plugins": [
       "expo-secure-store"
-    ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "219ff013-bf6b-46a9-94d6-fb3c32f5b45a"
+      }
+    },
+    "owner": "alessandro6767"
   }
 }
