@@ -15,7 +15,7 @@ app.get('/health', (req, res) => res.json({ ok: true }));
 
 // Rutas de Leo (pendientes):
 // app.use('/auth', require('./routes/auth'));
-// app.use('/favorites', require('./routes/favorites'));
+app.use('/favorites', require('./routes/favorites'));
 app.use('/movies', moviesRoutes);
 
 app.use((req, res) => res.status(404).json({ message: 'Ruta no encontrada' }));
