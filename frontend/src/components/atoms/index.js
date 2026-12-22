@@ -4,3 +4,6 @@ export { default as AppInput } from './AppInput';
 export { default as Poster } from './Poster';
 export { default as Rating } from './Rating';
 export { default as Loader } from './Loader';
+export { default as Icon } from './Icon';
+export { default as IconButton } from './IconButton';
+export { default as Avatar } from './Avatar';

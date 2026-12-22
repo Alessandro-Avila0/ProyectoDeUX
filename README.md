@@ -76,6 +76,6 @@ eas build -p android --profile preview
 | React Navigation | 7 |
 | axios | 1.x |
 | expo-secure-store | 58 |
-| Node.js (backend) | completar |
-| Express | completar |
+| Node.js (backend) | 22 LTS |
+| Express | 5 |
 | MongoDB Atlas | completar |
